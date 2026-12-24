@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latrat de Coffee | Ugandan Specialty Roastery & Custom Subscriptions</title>
+    <!-- Coffee Cup Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232C1D11'/%3E%3Cpath d='M16 24h26v16c0 7.18-5.82 13-13 13s-13-5.82-13-13V24z' fill='%23C59B27'/%3E%3Cpath d='M42 28h4a6 6 0 0 1 0 12h-4' fill='none' stroke='%23C59B27' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M23 18c0-3 2-3 2-6M31 18c0-3 2-3 2-6' fill='none' stroke='%23F4ECE1' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#FDFBF7',
+                            100: '#F4ECE1',
+                            200: '#E5D3BD',
+                            300: '#D2B495',
+                            400: '#B9926E',
+                            500: '#A1744F',
+                            600: '#8C5E3C',
+                            700: '#6E472A',
+                            800: '#4A311D',
+                            900: '#2C1D11',
+                            950: '#1A110A'
+                        },
+                        bronze: {
+                            500: '#C59B27',
+                            600: '#A67C1B',
+                            700: '#856012'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FDFBF7;
+            color: #2C1D11;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4ECE1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A67C1B;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-coffee-50 text-coffee-900 antialiased selection:bg-bronze-500 selection:text-white">
+
+    <!-- Sticky Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-coffee-950 border-b border-coffee-800 text-coffee-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-full bg-bronze-500 flex items-center justify-center border border-bronze-600">
+                    <i class="fa-solid fa-mug-hot text-coffee-950 text-lg group-hover:scale-110 transition-transform"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-coffee-50">LATRAT</span>
+                    <span class="block text-[10px] tracking-[0.25em] text-bronze-500 uppercase font-medium">de Coffee</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links (6 tabs) -->
+            <nav class="hidden lg:flex items-center space-x-7 font-medium text-sm tracking-wide">
+                <a href="#single-origin" class="text-coffee-200 hover:text-bronze-500 transition-colors">Shop Coffee</a>
+                <a href="#customizer" class="text-coffee-200 hover:text-bronze-500 transition-colors">Subscription Boxes</a>
+                <a href="#brewing" class="text-coffee-200 hover:text-bronze-500 transition-colors">Brewing Guide</a>
+                <a href="#wholesale" class="text-coffee-200 hover:text-bronze-500 transition-colors">Wholesale</a>
+                <a href="#story" class="text-coffee-200 hover:text-bronze-500 transition-colors">Our Story</a>
+                <a href="#contact" class="text-coffee-200 hover:text-bronze-500 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Actions (Cart & Mobile Menu Trigger) -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <a href="https://wa.me/256771895378?text=Hello%20Latrat%20de%20Coffee%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-green-700 hover:bg-green-600 text-white text-xs font-bold transition-colors">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Order on WhatsApp</span>
+                </a>
+                <!-- Cart Trigger Button -->
+                <button onclick="toggleCartDrawer()" class="relative p-2 rounded-full hover:bg-coffee-900 text-coffee-200 hover:text-bronze-500 transition-colors focus:outline-none" aria-label="Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span id="cart-counter" class="absolute -top-1 -right-1 bg-bronze-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-coffee-200 hover:text-bronze-500 focus:outline-none" aria-label="Toggle Menu">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-coffee-950 border-b border-coffee-800 px-6 py-4 space-y-3">
+            <a href="#single-origin" onclick="toggleMobileMenu()" class="block text-coffee-200 hover:text-bronze-500 py-1.5 font-medium">Shop Coffee</a>
+            <a href="#customizer" onclick="toggleMobileMenu()" class="block text-coffee-200 hover:text-bronze-500 py-1.5 font-medium">Subscription Boxes</a>
+            <a href="#brewing" onclick="toggleMobileMenu()" class="block text-coffee-200 hover:text-bronze-500 py-1.5 font-medium">Brewing Guide</a>
+            <a href="#wholesale" onclick="toggleMobileMenu()" class="block text-coffee-200 hover:text-bronze-500 py-1.5 font-medium">Wholesale</a>
+            <a href="#story" onclick="toggleMobileMenu()" class="block text-coffee-200 hover:text-bronze-500 py-1.5 font-medium">Our Story</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block text-coffee-200 hover:text-bronze-500 py-1.5 font-medium">Contact</a>
+            <a href="https://wa.me/256771895378?text=Hello%20Latrat%20de%20Coffee%2C%20I%20would%20like%20to%20order." target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-green-700 text-white text-xs font-bold w-full justify-center">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Order on WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-coffee-950">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=2000" alt="Ugandan Coffee Beans Background" class="w-full h-full object-cover object-center opacity-25">
+            <div class="absolute inset-0 bg-coffee-950/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-coffee-900 border border-bronze-500 text-bronze-500 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-6">
+                <i class="fa-solid fa-award"></i>
+                <span>Proudly Roasted in Wakiso, Kampala</span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-coffee-50 leading-tight tracking-tight mb-6">
+                Uganda's Finest Coffee <br class="hidden sm:inline">Delivered to Your Door
+            </h1>
+            <p class="max-w-2xl mx-auto text-base sm:text-xl text-coffee-300 font-light leading-relaxed mb-10">
+                Hand-picked Arabica from the slopes of Mt. Elgon and Rwenzori, plus rich Lake Victoria Robusta. Small-batch roasted in Wakiso and delivered fresh across Kampala and Uganda.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#single-origin" class="w-full sm:w-auto px-8 py-4 bg-bronze-600 hover:bg-bronze-500 text-coffee-950 font-bold rounded-full transition-colors flex items-center justify-center space-x-3 group">
+                    <span>Shop Ugandan Roasts</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#customizer" class="w-full sm:w-auto px-8 py-4 bg-coffee-900 hover:bg-coffee-800 text-coffee-100 font-semibold rounded-full border border-coffee-700 hover:border-bronze-500 transition-colors flex items-center justify-center space-x-2">
+                    <span>Build Your Coffee Box</span>
+                </a>
+            </div>
+
+            <!-- Value Propositions Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16 pt-10 border-t border-coffee-800 text-left">
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 rounded-lg bg-coffee-900 border border-coffee-800 flex items-center justify-center text-bronze-500 shrink-0">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-coffee-100 font-semibold text-sm">Roasted Fresh in Wakiso</h4>
+                        <p class="text-coffee-400 text-xs mt-1">Packed within 24 hours of roasting for rich aroma and peak flavour.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 rounded-lg bg-coffee-900 border border-coffee-800 flex items-center justify-center text-bronze-500 shrink-0">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-coffee-100 font-semibold text-sm">100% Ugandan Grown</h4>
+                        <p class="text-coffee-400 text-xs mt-1">Sourced directly from smallholder farmers in Mbale, Kasese, and Masaka.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 rounded-lg bg-coffee-900 border border-coffee-800 flex items-center justify-center text-bronze-500 shrink-0">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-coffee-100 font-semibold text-sm">Fast Boda Delivery</h4>
+                        <p class="text-coffee-400 text-xs mt-1">Same-day delivery in Kampala & Wakiso. Upcountry courier available.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalog Grid (2 items per row on mobile/small screens) -->
+    <section id="single-origin" class="py-16 sm:py-24 bg-coffee-50">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <span class="text-bronze-600 font-semibold text-xs tracking-[0.25em] uppercase">Our Ugandan Packages</span>
+                <h2 id="blends" class="font-serif text-3xl sm:text-5xl font-bold text-coffee-900 mt-2">Signature Roasts & Single Origins</h2>
+                <p class="text-coffee-600 max-w-xl mx-auto mt-3 text-sm sm:text-base">
+                    Choose your favourite Ugandan roast and bag size, add to your basket, and send your order directly on WhatsApp.
+                </p>
+            </div>
+
+            <!-- Product Grid: 2 columns on mobile, 3 on desktop -->
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
+                <!-- Product 1: Bugisu AA (Mt. Elgon) -->
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-coffee-200 flex flex-col justify-between group hover:border-bronze-500 transition-colors">
+                    <div>
+                        <div class="relative h-32 sm:h-56 rounded-xl sm:rounded-2xl bg-coffee-100 overflow-hidden mb-3 sm:mb-5">
+                            <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&q=80&w=800" alt="Mt. Elgon Bugisu AA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2 left-2 px-2 py-0.5 sm:px-3 sm:py-1 bg-coffee-950 text-coffee-100 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-full">
+                                Mbale • Arabica
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-sm sm:text-xl font-bold text-coffee-900 leading-snug">Mt. Elgon Bugisu AA</h3>
+                        <p class="text-[10px] sm:text-xs text-bronze-600 font-medium mt-0.5 sm:mt-1">Washed Arabica • 1,900m</p>
+                        <div class="hidden sm:flex flex-wrap gap-1.5 mt-3">
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Citrus</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Sweet Honey</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Dark Cocoa</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 sm:mt-6 pt-3 sm:pt-5 border-t border-coffee-100">
+                        <div class="flex rounded-lg sm:rounded-xl bg-coffee-100 p-0.5 sm:p-1 mb-2.5 sm:mb-4 text-[10px] sm:text-xs font-semibold">
+                            <button onclick="setBagSize(this, 1, '250g', 22000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg bg-white text-coffee-900 transition-colors">250g</button>
+                            <button onclick="setBagSize(this, 1, '500g', 40000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors">500g</button>
+                            <button onclick="setBagSize(this, 1, '1kg', 75000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors">1kg</button>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span id="price-1" class="font-serif text-sm sm:text-xl font-bold text-coffee-900">UGX 22,000</span>
+                            <button onclick="addProductFromCard(1, 'Mt. Elgon Bugisu AA')" class="w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 bg-coffee-900 hover:bg-bronze-600 text-white font-semibold rounded-lg sm:rounded-xl text-[11px] sm:text-xs transition-colors flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Rwenzori Mountain -->
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-coffee-200 flex flex-col justify-between group hover:border-bronze-500 transition-colors">
+                    <div>
+                        <div class="relative h-32 sm:h-56 rounded-xl sm:rounded-2xl bg-coffee-100 overflow-hidden mb-3 sm:mb-5">
+                            <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&q=80&w=800" alt="Rwenzori Mountain Reserve" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2 left-2 px-2 py-0.5 sm:px-3 sm:py-1 bg-coffee-950 text-coffee-100 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-full">
+                                Kasese • Arabica
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-sm sm:text-xl font-bold text-coffee-900 leading-snug">Rwenzori Reserve</h3>
+                        <p class="text-[10px] sm:text-xs text-bronze-600 font-medium mt-0.5 sm:mt-1">Natural Process • 1,850m</p>
+                        <div class="hidden sm:flex flex-wrap gap-1.5 mt-3">
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Berry Notes</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Milk Chocolate</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Smooth Finish</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 sm:mt-6 pt-3 sm:pt-5 border-t border-coffee-100">
+                        <div class="flex rounded-lg sm:rounded-xl bg-coffee-100 p-0.5 sm:p-1 mb-2.5 sm:mb-4 text-[10px] sm:text-xs font-semibold">
+                            <button onclick="setBagSize(this, 2, '250g', 24000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg bg-white text-coffee-900 transition-colors">250g</button>
+                            <button onclick="setBagSize(this, 2, '500g', 44000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors">500g</button>
+                            <button onclick="setBagSize(this, 2, '1kg', 82000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors">1kg</button>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span id="price-2" class="font-serif text-sm sm:text-xl font-bold text-coffee-900">UGX 24,000</span>
+                            <button onclick="addProductFromCard(2, 'Rwenzori Reserve')" class="w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 bg-coffee-900 hover:bg-bronze-600 text-white font-semibold rounded-lg sm:rounded-xl text-[11px] sm:text-xs transition-colors flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Lake Victoria Robusta -->
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-coffee-200 flex flex-col justify-between group hover:border-bronze-500 transition-colors">
+                    <div>
+                        <div class="relative h-32 sm:h-56 rounded-xl sm:rounded-2xl bg-coffee-100 overflow-hidden mb-3 sm:mb-5">
+                            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80&w=800" alt="Lake Victoria Robusta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2 left-2 px-2 py-0.5 sm:px-3 sm:py-1 bg-coffee-950 text-coffee-100 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-full">
+                                Masaka • Robusta
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-sm sm:text-xl font-bold text-coffee-900 leading-snug">Victoria Fine Robusta</h3>
+                        <p class="text-[10px] sm:text-xs text-bronze-600 font-medium mt-0.5 sm:mt-1">Dark Roast • Strong Body</p>
+                        <div class="hidden sm:flex flex-wrap gap-1.5 mt-3">
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Toasted Nuts</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Bold Crema</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Earthy</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 sm:mt-6 pt-3 sm:pt-5 border-t border-coffee-100">
+                        <div class="flex rounded-lg sm:rounded-xl bg-coffee-100 p-0.5 sm:p-1 mb-2.5 sm:mb-4 text-[10px] sm:text-xs font-semibold">
+                            <button onclick="setBagSize(this, 3, '250g', 16000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg bg-white text-coffee-900 transition-colors">250g</button>
+                            <button onclick="setBagSize(this, 3, '500g', 29000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors">500g</button>
+                            <button onclick="setBagSize(this, 3, '1kg', 54000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors">1kg</button>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span id="price-3" class="font-serif text-sm sm:text-xl font-bold text-coffee-900">UGX 16,000</span>
+                            <button onclick="addProductFromCard(3, 'Victoria Fine Robusta')" class="w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 bg-coffee-900 hover:bg-bronze-600 text-white font-semibold rounded-lg sm:rounded-xl text-[11px] sm:text-xs transition-colors flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Kampala Morning Blend -->
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-coffee-200 flex flex-col justify-between group hover:border-bronze-500 transition-colors">
+                    <div>
+                        <div class="relative h-32 sm:h-56 rounded-xl sm:rounded-2xl bg-coffee-100 overflow-hidden mb-3 sm:mb-5">
+                            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&q=80&w=800" alt="Kampala Morning Blend" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2 left-2 px-2 py-0.5 sm:px-3 sm:py-1 bg-bronze-600 text-coffee-950 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-full">
+                                Best Seller
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-sm sm:text-xl font-bold text-coffee-900 leading-snug">Kampala Morning Blend</h3>
+                        <p class="text-[10px] sm:text-xs text-bronze-600 font-medium mt-0.5 sm:mt-1">70% Arabica / 30% Robusta</p>
+                        <div class="hidden sm:flex flex-wrap gap-1.5 mt-3">
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Caramel</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Balanced</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Daily Cup</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 sm:mt-6 pt-3 sm:pt-5 border-t border-coffee-100">
+                        <div class="flex rounded-lg sm:rounded-xl bg-coffee-100 p-0.5 sm:p-1 mb-2.5 sm:mb-4 text-[10px] sm:text-xs font-semibold">
+                            <button onclick="setBagSize(this, 4, '250g', 20000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg bg-white text-coffee-900 transition-colors">250g</button>
+                            <button onclick="setBagSize(this, 4, '500g', 36000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors">500g</button>
+                            <button onclick="setBagSize(this, 4, '1kg', 68000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors">1kg</button>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span id="price-4" class="font-serif text-sm sm:text-xl font-bold text-coffee-900">UGX 20,000</span>
+                            <button onclick="addProductFromCard(4, 'Kampala Morning Blend')" class="w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 bg-coffee-900 hover:bg-bronze-600 text-white font-semibold rounded-lg sm:rounded-xl text-[11px] sm:text-xs transition-colors flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5: Wakiso Spiced Coffee -->
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-coffee-200 flex flex-col justify-between group hover:border-bronze-500 transition-colors">
+                    <div>
+                        <div class="relative h-32 sm:h-56 rounded-xl sm:rounded-2xl bg-coffee-100 overflow-hidden mb-3 sm:mb-5">
+                            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80&w=800" alt="Wakiso Spiced Roast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2 left-2 px-2 py-0.5 sm:px-3 sm:py-1 bg-coffee-950 text-coffee-100 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-full">
+                                House Special
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-sm sm:text-xl font-bold text-coffee-900 leading-snug">Wakiso Spiced Roast</h3>
+                        <p class="text-[10px] sm:text-xs text-bronze-600 font-medium mt-0.5 sm:mt-1">Cardamom & Cinnamon Infusion</p>
+                        <div class="hidden sm:flex flex-wrap gap-1.5 mt-3">
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Cardamom</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Cinnamon</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Warm Spice</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 sm:mt-6 pt-3 sm:pt-5 border-t border-coffee-100">
+                        <div class="flex rounded-lg sm:rounded-xl bg-coffee-100 p-0.5 sm:p-1 mb-2.5 sm:mb-4 text-[10px] sm:text-xs font-semibold">
+                            <button onclick="setBagSize(this, 5, '250g', 25000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg bg-white text-coffee-900 transition-colors">250g</button>
+                            <button onclick="setBagSize(this, 5, '500g', 45000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors">500g</button>
+                            <button onclick="setBagSize(this, 5, '1kg', 85000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors">1kg</button>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span id="price-5" class="font-serif text-sm sm:text-xl font-bold text-coffee-900">UGX 25,000</span>
+                            <button onclick="addProductFromCard(5, 'Wakiso Spiced Roast')" class="w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 bg-coffee-900 hover:bg-bronze-600 text-white font-semibold rounded-lg sm:rounded-xl text-[11px] sm:text-xs transition-colors flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6: Uganda Tasting Trio Box -->
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-coffee-200 flex flex-col justify-between group hover:border-bronze-500 transition-colors">
+                    <div>
+                        <div class="relative h-32 sm:h-56 rounded-xl sm:rounded-2xl bg-coffee-100 overflow-hidden mb-3 sm:mb-5">
+                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=800" alt="Uganda Tasting Trio Box" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2 left-2 px-2 py-0.5 sm:px-3 sm:py-1 bg-bronze-600 text-coffee-950 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-full">
+                                Gift Pack
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-sm sm:text-xl font-bold text-coffee-900 leading-snug">Pearl Tasting Trio</h3>
+                        <p class="text-[10px] sm:text-xs text-bronze-600 font-medium mt-0.5 sm:mt-1">3 × 250g Assorted Packs</p>
+                        <div class="hidden sm:flex flex-wrap gap-1.5 mt-3">
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Bugisu AA</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Rwenzori</span>
+                            <span class="px-2.5 py-1 bg-coffee-100 text-coffee-800 rounded-md text-[11px] font-medium">Robusta</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 sm:mt-6 pt-3 sm:pt-5 border-t border-coffee-100">
+                        <div class="flex rounded-lg sm:rounded-xl bg-coffee-100 p-0.5 sm:p-1 mb-2.5 sm:mb-4 text-[10px] sm:text-xs font-semibold">
+                            <button onclick="setBagSize(this, 6, '3x250g Box', 58000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg bg-white text-coffee-900 transition-colors">3×250g</button>
+                            <button onclick="setBagSize(this, 6, '3x500g Box', 108000)" class="flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors">3×500g</button>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span id="price-6" class="font-serif text-sm sm:text-xl font-bold text-coffee-900">UGX 58,000</span>
+                            <button onclick="addProductFromCard(6, 'Pearl Tasting Trio')" class="w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 bg-coffee-900 hover:bg-bronze-600 text-white font-semibold rounded-lg sm:rounded-xl text-[11px] sm:text-xs transition-colors flex items-center justify-center space-x-1.5">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Customizer Section -->
+    <section id="customizer" class="py-20 bg-coffee-100 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-bronze-600 font-semibold text-xs tracking-[0.25em] uppercase">Tailored Delivery</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-coffee-900 mt-2">Custom Coffee Box</h2>
+                <p class="text-coffee-700 max-w-xl mx-auto mt-3 text-sm sm:text-base">
+                    Build your regular coffee plan in three easy steps. Pay via MTN Mobile Money, Airtel Money, or Cash on Delivery.
+                </p>
+            </div>
+
+            <div class="bg-coffee-50 rounded-3xl p-6 sm:p-10 border border-coffee-200">
+                <!-- Step Indicator Tabs -->
+                <div class="flex items-center justify-between mb-10 border-b border-coffee-200 pb-6">
+                    <div class="flex items-center space-x-2 sm:space-x-3">
+                        <div id="step-indicator-1" class="w-8 h-8 rounded-full bg-bronze-600 text-white font-bold text-sm flex items-center justify-center">1</div>
+                        <span class="text-xs sm:text-sm font-semibold text-coffee-900">Roast</span>
+                    </div>
+                    <div class="w-8 sm:w-16 h-[2px] bg-coffee-200"></div>
+                    <div class="flex items-center space-x-2 sm:space-x-3">
+                        <div id="step-indicator-2" class="w-8 h-8 rounded-full bg-coffee-200 text-coffee-700 font-bold text-sm flex items-center justify-center">2</div>
+                        <span class="text-xs sm:text-sm font-medium text-coffee-500">Grind</span>
+                    </div>
+                    <div class="w-8 sm:w-16 h-[2px] bg-coffee-200"></div>
+                    <div class="flex items-center space-x-2 sm:space-x-3">
+                        <div id="step-indicator-3" class="w-8 h-8 rounded-full bg-coffee-200 text-coffee-700 font-bold text-sm flex items-center justify-center">3</div>
+                        <span class="text-xs sm:text-sm font-medium text-coffee-500">Schedule</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Roast Profile -->
+                <div id="builder-step-1" class="builder-step space-y-6">
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-coffee-900">Select Your Roast Profile</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <label class="cursor-pointer border-2 border-bronze-600 bg-coffee-100 rounded-2xl p-5 flex flex-col justify-between transition-colors" onclick="selectOption(event, 1, 'roast', 'Light Roast', 40000)">
+                            <input type="radio" name="roast" value="Light" checked class="hidden">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 bg-amber-200 text-amber-900 rounded text-[11px] font-bold uppercase tracking-wider mb-3">Bright</span>
+                                <h4 class="font-serif font-bold text-lg text-coffee-900">Light Roast</h4>
+                                <p class="text-xs text-coffee-600 mt-1">Fruity citrus notes from high-altitude Mt. Elgon farms.</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-coffee-200 flex justify-between items-center text-xs font-semibold text-coffee-800">
+                                <span>500g Bag</span>
+                                <i class="fa-solid fa-circle-check text-bronze-600 text-base"></i>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer border-2 border-coffee-200 bg-coffee-50 rounded-2xl p-5 flex flex-col justify-between transition-colors hover:border-bronze-500" onclick="selectOption(event, 1, 'roast', 'Medium Roast', 40000)">
+                            <input type="radio" name="roast" value="Medium" class="hidden">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 bg-amber-100 text-amber-900 rounded text-[11px] font-bold uppercase tracking-wider mb-3">Balanced</span>
+                                <h4 class="font-serif font-bold text-lg text-coffee-900">Medium Roast</h4>
+                                <p class="text-xs text-coffee-600 mt-1">Smooth caramel sweetness with toasted nut aroma.</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-coffee-200 flex justify-between items-center text-xs font-semibold text-coffee-800">
+                                <span>500g Bag</span>
+                                <i class="fa-regular fa-circle text-coffee-400 text-base"></i>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer border-2 border-coffee-200 bg-coffee-50 rounded-2xl p-5 flex flex-col justify-between transition-colors hover:border-bronze-500" onclick="selectOption(event, 1, 'roast', 'Dark Roast', 40000)">
+                            <input type="radio" name="roast" value="Dark" class="hidden">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 bg-coffee-800 text-coffee-100 rounded text-[11px] font-bold uppercase tracking-wider mb-3">Strong</span>
+                                <h4 class="font-serif font-bold text-lg text-coffee-900">Dark Roast</h4>
+                                <p class="text-xs text-coffee-600 mt-1">Rich, bold Ugandan body with dark chocolate notes.</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-coffee-200 flex justify-between items-center text-xs font-semibold text-coffee-800">
+                                <span>500g Bag</span>
+                                <i class="fa-regular fa-circle text-coffee-400 text-base"></i>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="flex justify-end pt-4">
+                        <button onclick="goToStep(2)" class="px-6 py-3 bg-coffee-900 hover:bg-coffee-800 text-white font-semibold rounded-xl text-sm transition-colors flex items-center space-x-2">
+                            <span>Next: Grind Type</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Grind Type -->
+                <div id="builder-step-2" class="builder-step hidden space-y-6">
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-coffee-900">Choose Your Grind Type</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <label class="cursor-pointer border-2 border-bronze-600 bg-coffee-100 rounded-2xl p-5 flex flex-col justify-between transition-colors" onclick="selectOption(event, 2, 'grind', 'Whole Bean', 0)">
+                            <input type="radio" name="grind" value="Whole Bean" checked class="hidden">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-bronze-500/15 text-bronze-700 flex items-center justify-center text-lg mb-4">
+                                    <i class="fa-solid fa-seedling"></i>
+                                </div>
+                                <h4 class="font-serif font-bold text-lg text-coffee-900">Whole Bean</h4>
+                                <p class="text-xs text-coffee-600 mt-1">Best for home grinders to keep maximum freshness.</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-coffee-200 flex justify-between items-center text-xs font-semibold text-coffee-800">
+                                <span>Freshly Roasted</span>
+                                <i class="fa-solid fa-circle-check text-bronze-600 text-base"></i>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer border-2 border-coffee-200 bg-coffee-50 rounded-2xl p-5 flex flex-col justify-between transition-colors hover:border-bronze-500" onclick="selectOption(event, 2, 'grind', 'Espresso / Fine', 0)">
+                            <input type="radio" name="grind" value="Espresso" class="hidden">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-bronze-500/15 text-bronze-700 flex items-center justify-center text-lg mb-4">
+                                    <i class="fa-solid fa-mug-saucer"></i>
+                                </div>
+                                <h4 class="font-serif font-bold text-lg text-coffee-900">Espresso / Fine</h4>
+                                <p class="text-xs text-coffee-600 mt-1">Ideal for espresso machines, Moka pots, and stovetop brewing.</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-coffee-200 flex justify-between items-center text-xs font-semibold text-coffee-800">
+                                <span>Fine Grind</span>
+                                <i class="fa-regular fa-circle text-coffee-400 text-base"></i>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer border-2 border-coffee-200 bg-coffee-50 rounded-2xl p-5 flex flex-col justify-between transition-colors hover:border-bronze-500" onclick="selectOption(event, 2, 'grind', 'French Press / Coarse', 0)">
+                            <input type="radio" name="grind" value="French Press" class="hidden">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-bronze-500/15 text-bronze-700 flex items-center justify-center text-lg mb-4">
+                                    <i class="fa-solid fa-filter"></i>
+                                </div>
+                                <h4 class="font-serif font-bold text-lg text-coffee-900">French Press</h4>
+                                <p class="text-xs text-coffee-600 mt-1">Coarse grind suited for cafetières and pour-over brewers.</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-coffee-200 flex justify-between items-center text-xs font-semibold text-coffee-800">
+                                <span>Coarse Grind</span>
+                                <i class="fa-regular fa-circle text-coffee-400 text-base"></i>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="flex justify-between pt-4">
+                        <button onclick="goToStep(1)" class="px-6 py-3 bg-coffee-200 hover:bg-coffee-300 text-coffee-800 font-semibold rounded-xl text-sm transition-colors flex items-center space-x-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back</span>
+                        </button>
+                        <button onclick="goToStep(3)" class="px-6 py-3 bg-coffee-900 hover:bg-coffee-800 text-white font-semibold rounded-xl text-sm transition-colors flex items-center space-x-2">
+                            <span>Next: Schedule</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Delivery Frequency -->
+                <div id="builder-step-3" class="builder-step hidden space-y-6">
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-coffee-900">Select Delivery Schedule</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <label class="cursor-pointer border-2 border-coffee-200 bg-coffee-50 rounded-2xl p-5 flex flex-col justify-between transition-colors hover:border-bronze-500" onclick="selectOption(event, 3, 'frequency', 'Weekly', 35000)">
+                            <input type="radio" name="frequency" value="Weekly" class="hidden">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 bg-bronze-500/20 text-bronze-700 rounded text-[11px] font-bold uppercase tracking-wider mb-3">Save 5,000</span>
+                                <h4 class="font-serif font-bold text-lg text-coffee-900">Weekly</h4>
+                                <p class="text-xs text-coffee-600 mt-1">Delivered every week across Wakiso & Kampala.</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-coffee-200 flex justify-between items-center text-xs font-semibold text-coffee-800">
+                                <span>UGX 35,000 / wk</span>
+                                <i class="fa-regular fa-circle text-coffee-400 text-base"></i>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer border-2 border-bronze-600 bg-coffee-100 rounded-2xl p-5 flex flex-col justify-between transition-colors" onclick="selectOption(event, 3, 'frequency', 'Bi-weekly', 38000)">
+                            <input type="radio" name="frequency" value="Bi-weekly" checked class="hidden">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 bg-bronze-500/20 text-bronze-700 rounded text-[11px] font-bold uppercase tracking-wider mb-3">Popular</span>
+                                <h4 class="font-serif font-bold text-lg text-coffee-900">Every 2 Weeks</h4>
+                                <p class="text-xs text-coffee-600 mt-1">Great balance for homes and small offices.</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-coffee-200 flex justify-between items-center text-xs font-semibold text-coffee-800">
+                                <span>UGX 38,000 / box</span>
+                                <i class="fa-solid fa-circle-check text-bronze-600 text-base"></i>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer border-2 border-coffee-200 bg-coffee-50 rounded-2xl p-5 flex flex-col justify-between transition-colors hover:border-bronze-500" onclick="selectOption(event, 3, 'frequency', 'Monthly', 40000)">
+                            <input type="radio" name="frequency" value="Monthly" class="hidden">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 bg-coffee-200 text-coffee-800 rounded text-[11px] font-bold uppercase tracking-wider mb-3">Flexible</span>
+                                <h4 class="font-serif font-bold text-lg text-coffee-900">Monthly</h4>
+                                <p class="text-xs text-coffee-600 mt-1">One 500g bag delivered at the start of each month.</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-coffee-200 flex justify-between items-center text-xs font-semibold text-coffee-800">
+                                <span>UGX 40,000 / mo</span>
+                                <i class="fa-regular fa-circle text-coffee-400 text-base"></i>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Summary Card -->
+                    <div class="bg-coffee-900 text-coffee-100 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-6 mt-6">
+                        <div>
+                            <span class="text-xs tracking-widest uppercase text-bronze-500 font-semibold">Your Custom Box</span>
+                            <h4 id="summary-text" class="font-serif text-lg font-bold text-coffee-50 mt-1">Light Roast • Whole Bean • Bi-weekly</h4>
+                            <p class="text-xs text-coffee-300 mt-1">Includes free tasting note card and brewing tips.</p>
+                        </div>
+                        <div class="flex items-center space-x-4 w-full sm:w-auto justify-between sm:justify-end">
+                            <div class="text-right">
+                                <span id="summary-price" class="font-serif text-2xl font-bold text-bronze-500">UGX 38,000</span>
+                                <span class="text-xs text-coffee-400 block">Kampala/Wakiso delivery</span>
+                            </div>
+                            <button onclick="addSubscriptionToCart()" class="px-5 py-3.5 bg-bronze-600 hover:bg-bronze-500 text-coffee-950 font-bold rounded-xl text-sm transition-colors">
+                                Add Box
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between pt-4">
+                        <button onclick="goToStep(2)" class="px-6 py-3 bg-coffee-200 hover:bg-coffee-300 text-coffee-800 font-semibold rounded-xl text-sm transition-colors flex items-center space-x-2">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION 1: Brewing Guide -->
+    <section id="brewing" class="py-20 bg-coffee-50 border-t border-coffee-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-bronze-600 font-semibold text-xs tracking-[0.25em] uppercase">Brewing Guide</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-coffee-900 mt-2">How to Brew Your Ugandan Cup</h2>
+                <p class="text-coffee-600 max-w-xl mx-auto mt-3 text-sm sm:text-base">
+                    Simple steps to get the best flavour out of every bag at home or in the office.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-coffee-200">
+                    <div class="w-12 h-12 rounded-xl bg-coffee-900 text-bronze-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-filter"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-coffee-900 mb-2">French Press</h3>
+                    <p class="text-xs text-coffee-600 leading-relaxed">Use 2 tablespoons of coarse ground coffee per cup of hot water (just off the boil). Steep for 4 minutes, press slowly, and serve.</p>
+                    <p class="text-xs font-semibold text-bronze-600 mt-4">Best with: Mt. Elgon Bugisu AA</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-coffee-200">
+                    <div class="w-12 h-12 rounded-xl bg-coffee-900 text-bronze-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-coffee-900 mb-2">Moka Pot / Stovetop</h3>
+                    <p class="text-xs text-coffee-600 leading-relaxed">Fill the bottom chamber with warm water, add fine-ground coffee without packing tightly, and heat gently until rich espresso rises.</p>
+                    <p class="text-xs font-semibold text-bronze-600 mt-4">Best with: Victoria Fine Robusta</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-coffee-200">
+                    <div class="w-12 h-12 rounded-xl bg-coffee-900 text-bronze-500 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-coffee-900 mb-2">Pour Over / Drip</h3>
+                    <p class="text-xs text-coffee-600 leading-relaxed">Rinse your filter, add medium-ground coffee, pour a splash of hot water to bloom for 30 seconds, then pour slowly in circles.</p>
+                    <p class="text-xs font-semibold text-bronze-600 mt-4">Best with: Rwenzori Reserve</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION 2: Wholesale & Bulk Supply -->
+    <section id="wholesale" class="py-20 bg-coffee-950 text-coffee-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-bronze-500 font-semibold text-xs tracking-[0.25em] uppercase">For Businesses</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-coffee-50 mt-2">Wholesale for Cafés, Hotels & Offices</h2>
+                    <p class="text-coffee-300 text-sm sm:text-base mt-4 leading-relaxed">
+                        Supply your restaurant, hotel, supermarket, or corporate office in Kampala and Wakiso with freshly roasted 1kg and 5kg bulk bags at discounted trade prices.
+                    </p>
+                    <ul class="mt-6 space-y-3 text-sm text-coffee-200">
+                        <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-bronze-500"></i><span>Custom roast levels and grind sizes for your machines</span></li>
+                        <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-bronze-500"></i><span>Reliable weekly restocking across Wakiso & Kampala</span></li>
+                        <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-bronze-500"></i><span>Private-label packaging available on request</span></li>
+                    </ul>
+                    <a href="https://wa.me/256771895378?text=Hello%20Latrat%20de%20Coffee%2C%20I%20am%20interested%20in%20wholesale%20coffee%20supply." target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center space-x-3 px-7 py-4 bg-green-700 hover:bg-green-600 text-white font-bold rounded-xl text-sm transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Request Wholesale Price List</span>
+                    </a>
+                </div>
+                <div class="bg-coffee-900 border border-coffee-800 rounded-3xl p-6 sm:p-8 space-y-4">
+                    <h3 class="font-serif text-2xl font-bold text-coffee-50">Starter Bulk Tiers</h3>
+                    <div class="flex justify-between items-center py-3 border-b border-coffee-800 text-sm">
+                        <span>Office Pack (3 × 1kg Bags)</span>
+                        <span class="font-bold text-bronze-500">UGX 195,000</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-coffee-800 text-sm">
+                        <span>Café Starter (5 × 1kg Bags)</span>
+                        <span class="font-bold text-bronze-500">UGX 310,000</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 text-sm">
+                        <span>Hotel & Event Supply (10kg+)</span>
+                        <span class="font-bold text-bronze-500">Custom Quote</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="story" class="py-20 bg-coffee-900 text-coffee-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-bronze-500 font-semibold text-xs tracking-[0.25em] uppercase">Our Story</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-coffee-50 mt-2 leading-tight">
+                        From Uganda's Highlands to Your Morning Cup
+                    </h2>
+                    <p class="text-coffee-300 text-sm sm:text-base mt-6 leading-relaxed font-light">
+                        Based in Wakiso, Kampala, Latrat de Coffee works directly with Ugandan coffee growers in Mbale, Kasese, and Masaka to roast and package specialty beans locally—so Ugandans can enjoy export-grade coffee right here at home.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mt-8 pt-8 border-t border-coffee-800">
+                        <div>
+                            <span class="font-serif text-3xl font-bold text-bronze-500">100%</span>
+                            <span class="block text-xs text-coffee-400 mt-1 uppercase tracking-wider font-semibold">Ugandan Grown</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-3xl font-bold text-bronze-500">24h</span>
+                            <span class="block text-xs text-coffee-400 mt-1 uppercase tracking-wider font-semibold">Roast to Dispatch</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=600" alt="Pour over coffee" class="rounded-2xl object-cover h-56 w-full">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80&w=600" alt="Coffee roasting" class="rounded-2xl object-cover h-44 w-full">
+                    </div>
+                    <div class="space-y-4 pt-6">
+                        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=80&w=600" alt="Latte art" class="rounded-2xl object-cover h-44 w-full">
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=600" alt="Coffee shop setup" class="rounded-2xl object-cover h-56 w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-coffee-950 text-coffee-300 pt-16 pb-10 border-t border-coffee-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-coffee-800">
+                <!-- Col 1: Brand -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-5">
+                        <div class="w-9 h-9 rounded-full bg-bronze-500 flex items-center justify-center text-coffee-950">
+                            <i class="fa-solid fa-mug-hot text-base"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif text-xl font-bold tracking-wider text-coffee-50">LATRAT</span>
+                            <span class="block text-[9px] tracking-[0.25em] text-bronze-500 uppercase font-medium">de Coffee</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-coffee-400 leading-relaxed">
+                        Specialty Ugandan coffee roasted fresh in Wakiso, Kampala. Direct orders and fast delivery across Uganda via WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="font-serif font-bold text-coffee-100 text-base mb-5">Quick Links</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#single-origin" class="hover:text-bronze-500 transition-colors">Shop Coffee</a></li>
+                        <li><a href="#customizer" class="hover:text-bronze-500 transition-colors">Subscription Boxes</a></li>
+                        <li><a href="#brewing" class="hover:text-bronze-500 transition-colors">Brewing Guide</a></li>
+                        <li><a href="#wholesale" class="hover:text-bronze-500 transition-colors">Wholesale Supply</a></li>
+                        <li><a href="#story" class="hover:text-bronze-500 transition-colors">Our Story</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Location & Contact -->
+                <div>
+                    <h4 class="font-serif font-bold text-coffee-100 text-base mb-5">Visit & Contact Us</h4>
+                    <ul class="space-y-3 text-xs text-coffee-400">
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-location-dot text-bronze-500 mt-0.5"></i>
+                            <span>Wakiso, Kampala, Uganda</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fa-brands fa-whatsapp text-green-500"></i>
+                            <a href="https://wa.me/256771895378" target="_blank" rel="noopener noreferrer" class="hover:text-white">+256 771 895 378</a>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fa-solid fa-envelope text-bronze-500"></i>
+                            <a href="mailto:latratcoffee@gmail.com" class="hover:text-white">latratcoffee@gmail.com</a>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fa-solid fa-clock text-bronze-500"></i>
+                            <span>Mon – Sat: 8:00 AM – 6:00 PM EAT</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Payments -->
+                <div>
+                    <h4 class="font-serif font-bold text-coffee-100 text-base mb-5">Payment Methods</h4>
+                    <p class="text-xs text-coffee-400 leading-relaxed mb-4">We accept convenient local payments when confirming your order on WhatsApp:</p>
+                    <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                        <span class="px-3 py-1.5 rounded-lg bg-yellow-500 text-coffee-950">MTN MoMo</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-red-600 text-white">Airtel Money</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-coffee-800 text-coffee-100">Cash on Delivery</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-coffee-500">
+                <p>&copy; 2026 Latrat de Coffee — Wakiso, Kampala, Uganda.</p>
+                <p class="mt-2 sm:mt-0">Orders: +256 771 895 378</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/256771895378?text=Hello%20Latrat%20de%20Coffee%2C%20I%20would%20like%20to%20order%20coffee." target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp" class="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-green-700 hover:bg-green-600 text-white flex items-center justify-center border-2 border-white transition-colors">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Shopping Cart Slide-Over Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-coffee-950/70" onclick="toggleCartDrawer()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-8">
+            <div class="w-screen max-w-md bg-coffee-50 text-coffee-900 flex flex-col justify-between">
+                <!-- Cart Header -->
+                <div class="p-5 border-b border-coffee-200 flex items-center justify-between bg-white">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-bag-shopping text-bronze-600 text-lg"></i>
+                        <h3 class="font-serif font-bold text-lg text-coffee-900">Your Coffee Basket</h3>
+                    </div>
+                    <button onclick="toggleCartDrawer()" class="p-2 rounded-full hover:bg-coffee-100 text-coffee-600 transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cart-items-container" class="p-5 overflow-y-auto flex-1 space-y-3">
+                    <div class="text-center py-16 text-coffee-500">
+                        <i class="fa-solid fa-mug-hot text-4xl text-coffee-300 mb-3"></i>
+                        <p class="text-sm font-medium">Your basket is currently empty.</p>
+                        <p class="text-xs text-coffee-400 mt-1">Add coffee packs or a custom box to order on WhatsApp.</p>
+                    </div>
+                </div>
+
+                <!-- Cart Footer & WhatsApp Checkout -->
+                <div class="p-5 bg-white border-t border-coffee-200 space-y-3">
+                    <input type="text" id="customer-location" placeholder="Your delivery area (e.g., Wakiso, Ntinda, Kololo)" class="w-full px-3.5 py-2.5 bg-coffee-50 border border-coffee-200 rounded-xl text-xs text-coffee-900 focus:outline-none focus:border-bronze-600">
+                    <div class="flex justify-between items-center text-sm pt-1">
+                        <span class="text-coffee-600 font-medium">Total</span>
+                        <span id="cart-subtotal" class="font-serif font-bold text-lg text-coffee-900">UGX 0</span>
+                    </div>
+                    <button onclick="checkoutViaWhatsApp()" class="w-full py-3.5 bg-green-700 hover:bg-green-600 text-white font-bold rounded-xl text-sm transition-colors flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Order via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-coffee-900 text-coffee-100 px-5 py-3 rounded-2xl border border-bronze-500 flex items-center space-x-3">
+        <i class="fa-solid fa-circle-check text-bronze-500 text-lg"></i>
+        <span id="toast-message" class="text-xs sm:text-sm font-medium">Added to your basket!</span>
+    </div>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        const WHATSAPP_NUMBER = '256771895378';
+
+        // Format currency in UGX
+        function formatUGX(amount) {
+            return 'UGX ' + Number(amount).toLocaleString('en-UG');
+        }
+
+        // State Management
+        let cart = [];
+        let selectedProductOptions = {
+            1: { size: '250g', price: 22000 },
+            2: { size: '250g', price: 24000 },
+            3: { size: '250g', price: 16000 },
+            4: { size: '250g', price: 20000 },
+            5: { size: '250g', price: 25000 },
+            6: { size: '3x250g Box', price: 58000 }
+        };
+
+        let subscriptionConfig = {
+            roast: 'Light Roast',
+            grind: 'Whole Bean',
+            frequency: 'Bi-weekly',
+            price: 38000
+        };
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+
+        // Customizer Step Selector
+        function goToStep(stepNumber) {
+            document.querySelectorAll('.builder-step').forEach(step => step.classList.add('hidden'));
+            document.getElementById(`builder-step-${stepNumber}`).classList.remove('hidden');
+
+            for (let i = 1; i <= 3; i++) {
+                const indicator = document.getElementById(`step-indicator-${i}`);
+                if (i <= stepNumber) {
+                    indicator.className = "w-8 h-8 rounded-full bg-bronze-600 text-white font-bold text-sm flex items-center justify-center";
+                } else {
+                    indicator.className = "w-8 h-8 rounded-full bg-coffee-200 text-coffee-700 font-bold text-sm flex items-center justify-center";
+                }
+            }
+        }
+
+        // Subscription Builder Option Selection
+        function selectOption(e, step, category, value, price) {
+            subscriptionConfig[category] = value;
+            if (category === 'frequency') {
+                subscriptionConfig.price = price;
+            }
+
+            const stepEl = document.getElementById(`builder-step-${step}`);
+            stepEl.querySelectorAll('label').forEach(label => {
+                label.classList.remove('border-bronze-600', 'bg-coffee-100');
+                label.classList.add('border-coffee-200', 'bg-coffee-50');
+                const icon = label.querySelector('.fa-circle-check, .fa-circle');
+                if (icon) {
+                    icon.className = "fa-regular fa-circle text-coffee-400 text-base";
+                }
+            });
+
+            e.currentTarget.classList.remove('border-coffee-200', 'bg-coffee-50');
+            e.currentTarget.classList.add('border-bronze-600', 'bg-coffee-100');
+            const activeIcon = e.currentTarget.querySelector('.fa-circle-check, .fa-circle');
+            if (activeIcon) {
+                activeIcon.className = "fa-solid fa-circle-check text-bronze-600 text-base";
+            }
+
+            document.getElementById('summary-text').innerText = `${subscriptionConfig.roast} • ${subscriptionConfig.grind} • ${subscriptionConfig.frequency}`;
+            document.getElementById('summary-price').innerText = formatUGX(subscriptionConfig.price);
+        }
+
+        // Add Custom Subscription to Cart
+        function addSubscriptionToCart() {
+            cart.push({
+                name: `Custom Coffee Box (${subscriptionConfig.roast})`,
+                details: `${subscriptionConfig.grind} • ${subscriptionConfig.frequency}`,
+                price: subscriptionConfig.price,
+                quantity: 1
+            });
+            updateCartUI();
+            showToast("Custom coffee box added!");
+            toggleCartDrawer();
+        }
+
+        // Bag Size Toggle per Product Card
+        function setBagSize(btn, productId, sizeLabel, price) {
+            selectedProductOptions[productId] = { size: sizeLabel, price: price };
+            const parent = btn.parentElement;
+            parent.querySelectorAll('button').forEach(b => {
+                b.className = "flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg text-coffee-600 hover:text-coffee-900 transition-colors";
+            });
+            btn.className = "flex-1 py-1 sm:py-1.5 rounded-md sm:rounded-lg bg-white text-coffee-900 transition-colors";
+            document.getElementById(`price-${productId}`).innerText = formatUGX(price);
+        }
+
+        // Add Selected Product Option to Cart
+        function addProductFromCard(productId, productName) {
+            const opt = selectedProductOptions[productId];
+            const existing = cart.find(item => item.name === productName && item.details === opt.size);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    name: productName,
+                    details: opt.size,
+                    price: opt.price,
+                    quantity: 1
+                });
+            }
+            updateCartUI();
+            showToast(`Added ${productName} (${opt.size})`);
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            const counter = document.getElementById('cart-counter');
+            const container = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('cart-subtotal');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            counter.innerText = totalCount;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-coffee-500">
+                        <i class="fa-solid fa-mug-hot text-4xl text-coffee-300 mb-3"></i>
+                        <p class="text-sm font-medium">Your basket is currently empty.</p>
+                        <p class="text-xs text-coffee-400 mt-1">Add coffee packs or a custom box to order on WhatsApp.</p>
+                    </div>
+                `;
+                subtotalEl.innerText = 'UGX 0';
+                return;
+            }
+
+            let html = '';
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                const lineTotal = item.price * item.quantity;
+                subtotal += lineTotal;
+                html += `
+                    <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-coffee-200">
+                        <div class="pr-2">
+                            <h4 class="font-serif font-bold text-sm text-coffee-900">${item.name}</h4>
+                            <p class="text-xs text-coffee-500 mt-0.5">${item.details}</p>
+                            <span class="text-xs font-semibold text-bronze-600 mt-1 block">${formatUGX(lineTotal)}</span>
+                        </div>
+                        <div class="flex items-center space-x-2 shrink-0">
+                            <button onclick="changeQty(${index}, -1)" class="w-6 h-6 rounded-md bg-coffee-100 text-coffee-900 text-xs font-bold hover:bg-coffee-200">-</button>
+                            <span class="text-xs font-bold text-coffee-800 w-4 text-center">${item.quantity}</span>
+                            <button onclick="changeQty(${index}, 1)" class="w-6 h-6 rounded-md bg-coffee-100 text-coffee-900 text-xs font-bold hover:bg-coffee-200">+</button>
+                            <button onclick="removeFromCart(${index})" class="text-coffee-400 hover:text-red-600 transition-colors pl-1">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            subtotalEl.innerText = formatUGX(subtotal);
+        }
+
+        function changeQty(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+            showToast("Item removed from basket.");
+        }
+
+        function toggleCartDrawer() {
+            document.getElementById('cart-drawer').classList.toggle('hidden');
+        }
+
+        // Send Order to WhatsApp
+        function checkoutViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Please add at least one coffee item first.");
+                return;
+            }
+
+            const location = document.getElementById('customer-location').value.trim() || 'Wakiso / Kampala';
+            let message = "Hello Latrat de Coffee, I would like to place an order:\n\n";
+            let total = 0;
+
+            cart.forEach((item, i) => {
+                const lineTotal = item.price * item.quantity;
+                total += lineTotal;
+                message += `${i + 1}. ${item.name} (${item.details}) x${item.quantity} - ${formatUGX(lineTotal)}\n`;
+            });
+
+            message += `\n*Total:* ${formatUGX(total)}`;
+            message += `\n*Delivery Location:* ${location}`;
+            message += `\n\nPlease confirm availability and payment details (MTN MoMo / Airtel Money / Cash on Delivery).`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
